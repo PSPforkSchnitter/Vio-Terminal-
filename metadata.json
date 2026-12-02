@@ -1,0 +1,6 @@
+{
+  "name": "Vio Terminal",
+  "description": "Mobile Linux development environment, interactive terminal, code editor, Git workspace, and AI coding agent platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer rounded terminal badge inside 66dp safe zone (x: 24..84, y: 24..84) -->
+    <path
+        android:fillColor="#231D3F"
+        android:strokeColor="#8B5CF6"
+        android:strokeWidth="2.5"
+        android:pathData="M34,27 L74,27 A7,7 0 0,1 81,34 L81,74 A7,7 0 0,1 74,81 L34,81 A7,7 0 0,1 27,74 L27,34 A7,7 0 0,1 34,27 Z" />
+    <!-- Top window bar accent -->
+    <path
+        android:fillColor="#342B5E"
+        android:pathData="M28.25,34 A5.75,5.75 0 0,1 34,28.25 L74,28.25 A5.75,5.75 0 0,1 79.75,34 L79.75,39 L28.25,39 Z" />
+    <!-- Window dots -->
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M34.5,33.6 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+    <path
+        android:fillColor="#6EE7B7"
+        android:pathData="M40.5,33.6 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+    <!-- Bold terminal chevron '>' -->
+    <path
+        android:fillColor="#C4B5FD"
+        android:pathData="M38,48.5 L51.5,57.5 L38,66.5 L38,61.2 L44.8,57.5 L38,53.8 Z" />
+    <!-- Bold cursor underscore '_' with electric violet glow -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M54,63 L70,63 L70,67.5 L54,67.5 Z" />
+    <!-- AI spark node top-right inside terminal -->
+    <path
+        android:fillColor="#DDD6FE"
+        android:pathData="M67,46 L68.6,49.4 L72,51 L68.6,52.6 L67,56 L65.4,52.6 L62,51 L65.4,49.4 Z" />
+</vector>

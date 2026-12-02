@@ -1,0 +1,174 @@
+
+package com.vio.terminal
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.*
+import java.io.File
+import java.util.concurrent.Executors
+
+/**
+ * VIO TERMINAL — MINIMAL ARCHITECTURE FOUNDATION
+ *
+ * This is an architectural starting point, not a working Linux runtime.
+ *
+ * Linux requires:
+ * 1. A real ARM64 root filesystem.
+ * 2. A compatible PRoot binary.
+ * 3. A working PTY implementation.
+ * 4. Android storage permissions.
+ *
+ * Never pretend that Android's shell is Debian.
+ */
+
+class MainActivity : Activity() {
+
+    private lateinit var terminal: TextView
+    private lateinit var commandInput: EditText
+    private lateinit var status: TextView
+
+    private val executor = Executors.newSingleThreadExecutor()
+
+    private lateinit var appDirectory: File
+    private lateinit var linuxRoot: File
+
+    private var linuxInstalled = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        appDirectory = filesDir
+        linuxRoot = File(filesDir, "linux/debian")
+
+        createInterface()
+        checkEnvironment()
+    }
+
+    private fun createInterface() {
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(24, 32, 24, 24)
+        }
+
+        status = TextView(this).apply {
+            text = "VIO TERMINAL • Initializing"
+            textSize = 18f
+        }
+
+        terminal = TextView(this).apply {
+            text = "Vio Terminal\nAndroid Linux Environment\n\n"
+            textSize = 14f
+            typeface = android.graphics.Typeface.MONOSPACE
+        }
+
+        commandInput = EditText(this).apply {
+            hint = "Enter command..."
+            singleLine = true
+        }
+
+        val executeButton = Button(this).apply {
+            text = "Execute"
+            setOnClickListener {
+                executeCommand(commandInput.text.toString())
+            }
+        }
+
+        val installButton = Button(this).apply {
+            text = "Install Debian"
+            setOnClickListener {
+                installDebian()
+            }
+        }
+
+        layout.addView(status)
+        layout.addView(terminal)
+        layout.addView(commandInput)
+        layout.addView(executeButton)
+        layout.addView(installButton)
+
+        setContentView(layout)
+    }
+
+    private fun checkEnvironment() {
+        linuxInstalled = File(linuxRoot, "bin/bash").exists()
+
+        status.text = if (linuxInstalled) {
+            "Debian rootfs detected"
+        } else {
+            "Linux environment not installed"
+        }
+    }
+
+    /**
+     * Placeholder for the real rootfs installation pipeline.
+     *
+     * Production implementation must:
+     * - Download a trusted ARM64 rootfs.
+     * - Verify its checksum/signature.
+     * - Extract it safely.
+     * - Install a compatible PRoot runtime.
+     * - Verify /bin/bash and required libraries.
+     *
+     * Do not download arbitrary files.
+     */
+    private fun installDebian() {
+        appendOutput("Debian installation pipeline is not implemented.")
+        appendOutput("Next: implement RootFSManager and PRootRuntime.")
+    }
+
+    /**
+     * This is only an architectural command dispatcher.
+     * It does not execute Linux commands yet.
+     */
+    private fun executeCommand(command: String) {
+        if (command.isBlank()) return
+
+        appendOutput("\n$ $command")
+
+        if (!linuxInstalled) {
+            appendOutput("Linux environment is not installed.")
+            return
+        }
+
+        appendOutput("Next: route command through PRootRuntime.")
+    }
+
+    private fun appendOutput(message: String) {
+        runOnUiThread {
+            terminal.append("$message\n")
+        }
+    }
+
+    override fun onDestroy() {
+        executor.shutdown()
+        super.onDestroy()
+    }
+}
+
+/**
+ * Planned architecture:
+ *
+ * RootFSManager
+ *   Downloads and verifies Linux rootfs.
+ *
+ * PRootRuntime
+ *   Starts Linux processes without Android root.
+ *
+ * TerminalSession
+ *   Manages PTY, input, output and process lifecycle.
+ *
+ * StorageBridge
+ *   Connects Linux projects with Android SAF.
+ *
+ * PackageManager
+ *   Handles apt, apk and pacman inside environments.
+ *
+ * AgentManager
+ *   Manages OpenCode, Codex, Claude Code and other agents.
+ *
+ * MCPManager
+ *   Manages MCP servers and tool permissions.
+ *
+ * WorkspaceManager
+ *   Manages projects, files and editor sessions.
+ */
